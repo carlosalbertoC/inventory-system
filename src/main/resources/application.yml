@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # Use variables de entorno con valores por defecto seguros (o marcadores)
+    url: jdbc:mysql://localhost:3306/inventory_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:inventory_user}
+    password: ${DB_PASSWORD:CHANGE_ME_TO_YOUR_DB_PASSWORD} # <--- ¡AQUI ESTA LA PROTECCION!
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    # Marcador para la clave secreta. En producción esto se inyecta, no se escribe.
+    secret: ${JWT_SECRET:CHANGE_ME_TO_A_VERY_SECURE_RANDOM_KEY_FOR_PRODUCTION}
+    expiration-ms: 86400000
